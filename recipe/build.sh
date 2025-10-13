@@ -1,6 +1,7 @@
 #!/bin/bash
 
-set -euxo pipefail
+set -ex
+# set -euxo pipefail
 
 if [[ "${target_platform}" == "linux-ppc64le" ]]; then
   export CFLAGS="${CFLAGS//-fno-plt/}"
@@ -37,11 +38,12 @@ cd build
 cmake ${CMAKE_ARGS} \
   -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
   -DCMAKE_BUILD_TYPE=Release \
-  -DLLVM_BUILD_LLVM_DYLIB=ON \
-  -DLLVM_LINK_LLVM_DYLIB=ON \
-  -DLLVM_BUILD_TOOLS=ON \
-  -DLLVM_BUILD_UTILS=ON \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DLLVM_BUILD_LLVM_DYLIB=OFF \
+  -DLLVM_LINK_LLVM_DYLIB=OFF \
   -DMLIR_ENABLE_BINDINGS_PYTHON=ON \
+  -DLLVM_BUILD_TOOLS=OFF \
+  -DMLIR_INCLUDE_TOOLS=ON \
   -DPython_EXECUTABLE="$PYTHON" \
   -DPython_INCLUDE_DIR="$PREFIX/include/python$PY_VER" \
   -DPython3_EXECUTABLE="$PYTHON" \

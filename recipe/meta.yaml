@@ -7,9 +7,9 @@ package:
 source:
   - url: https://github.com/llvm/llvm-project/releases/download/llvmorg-{{ version.replace(".rc", "-rc") }}/llvm-project-{{ version.replace(".rc", "-rc") }}.src.tar.xz
     sha256: 6898f963c8e938981e6c4a302e83ec5beb4630147c7311183cf61069af16333d
-    patches:
-      # https://reviews.llvm.org/D99470
-      - 0001-Support-cross-compiling-standalone-MLIR.patch
+    # patches:
+    #   # https://reviews.llvm.org/D99470
+    #   - 0001-Support-cross-compiling-standalone-MLIR.patch
 
 build:
   number: 0
@@ -23,34 +23,30 @@ requirements:
     - cmake
     - ninja
     - {{ compiler('cxx') }}
-    - {{ stdlib('c') }}
-    - llvmdev {{ version }}  # [build_platform != target_platform]
-    - cross-python_{{ target_platform }}  # [build_platform != target_platform]
-    - python                 # [build_platform != target_platform]
-    - numpy                  # [build_platform != target_platform]
-    - nanobind >=2.4.0       # [build_platform != target_platform]
-    - pybind11 >=2.8.0       # [build_platform != target_platform]
-    # for native mlir-tblgen
-    - mlir                   # [build_platform != target_platform]
-    - zlib                   # [build_platform != target_platform]
-    - zstd                   # [build_platform != target_platform]
-  host:
-    - llvmdev {{ version }}
-    - llvm {{ version }}
-    - mlir  {{ version }}
-    - libmlir
-    - zlib
-    - zstd      # [win]
+    # - {{ stdlib('c') }}
     - python
-    - numpy
+    # - numba::llvmdev {{ version }}  # [build_platform != target_platform]  
+    # - python                 # [build_platform != target_platform]
+    # - numpy                  # [build_platform != target_platform]
+    # - nanobind >=2.4.0       # [build_platform != target_platform]
+    # - pybind11 >=2.8.0       # [build_platform != target_platform]
+    # for native mlir-tblgen
+    - zlib                   
+    - zstd                   
+  host:
+    - numba::llvmdev {{ version }}  # llvmdev-20.1.8-h1329283_0.conda
+    - zlib
+    - zstd      
+    - python
+    # - numpy
     - nanobind >=2.4.0
     - pybind11 >=2.8.0
   run:
     - python
     - pyyaml
-    - mlir {{ version }}
-    # we need to do this manually because clang_bootstrap has no run-export
-    - libcxx >={{ version }}    # [osx]
+
+    # # we need to do this manually because clang_bootstrap has no run-export
+    # - libcxx >={{ version }}    # [osx]
 
 test:
   imports:
@@ -61,6 +57,7 @@ test:
     - test -f "$SP_DIR/mlir/execution_engine.py"                 # [unix]
     - if not exist "%SP_DIR%"\\mlir\\ir.py exit 1                # [win]
     - if not exist "%SP_DIR%"\\mlir\\execution_engine.py exit 1  # [win]
+    - python -c "from mlir import ir; ir.Context()"
 
 about:
   home: https://mlir.llvm.org/docs/Bindings/Python/

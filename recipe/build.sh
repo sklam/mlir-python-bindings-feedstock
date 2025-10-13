@@ -59,7 +59,6 @@ mv $PREFIX/python_packages/mlir_core/mlir $SP_DIR/
 rm -rf $PREFIX/src $PREFIX/python_packages
 
 # more clean up
-rm $PREFIX/lib/libmlir*
 rm $PREFIX/lib/libMLIR*.a
 rm -rf $PREFIX/lib/objects-Release
 rm -rf $PREFIX/lib/cmake

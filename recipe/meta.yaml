@@ -58,6 +58,7 @@ test:
     - if not exist "%SP_DIR%"\\mlir\\ir.py exit 1                # [win]
     - if not exist "%SP_DIR%"\\mlir\\execution_engine.py exit 1  # [win]
     - python -c "from mlir import ir; ir.Context()"
+    - mlir-opt --version
 
 about:
   home: https://mlir.llvm.org/docs/Bindings/Python/

@@ -1,7 +1,6 @@
 #!/bin/bash
 
-set -ex
-# set -euxo pipefail
+set -euxo pipefail
 
 if [[ "${target_platform}" == "linux-ppc64le" ]]; then
   export CFLAGS="${CFLAGS//-fno-plt/}"
@@ -42,8 +41,7 @@ cmake ${CMAKE_ARGS} \
   -DLLVM_BUILD_LLVM_DYLIB=OFF \
   -DLLVM_LINK_LLVM_DYLIB=OFF \
   -DMLIR_ENABLE_BINDINGS_PYTHON=ON \
-  -DLLVM_BUILD_TOOLS=OFF \
-  -DMLIR_INCLUDE_TOOLS=ON \
+  -DLLVM_BUILD_TOOLS=ON \
   -DPython_EXECUTABLE="$PYTHON" \
   -DPython_INCLUDE_DIR="$PREFIX/include/python$PY_VER" \
   -DPython3_EXECUTABLE="$PYTHON" \
@@ -51,7 +49,7 @@ cmake ${CMAKE_ARGS} \
   ../mlir
 
 ninja
-ninja install
+ninja install 
 
 cd $PREFIX
 
@@ -59,3 +57,10 @@ mkdir -p $SP_DIR
 mv $PREFIX/python_packages/mlir_core/mlir $SP_DIR/
 
 rm -rf $PREFIX/src $PREFIX/python_packages
+
+# more clean up
+rm $PREFIX/lib/libmlir*
+rm $PREFIX/lib/libMLIR*.a
+rm -rf $PREFIX/lib/objects-Release
+rm -rf $PREFIX/lib/cmake
+rm -rf $PREFIX/include

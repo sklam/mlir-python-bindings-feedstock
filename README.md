@@ -1,3 +1,14 @@
+Adaptation Notes
+================
+
+This feedstock is adapted from the [upstream conda-forge repository](https://github.com/conda-forge/mlir-python-bindings-feedstock).
+
+## Key Changes
+
+- **Static linking**: Uses LLVM/MLIR from the `numba` channel ([llvmdev](https://anaconda.org/numba/llvmdev)) instead of the conda-forge build to resolve [dynamic linking issues](https://github.com/conda-forge/mlir-python-bindings-feedstock/issues/60) that render the Python bindings unusable
+- **Bundled MLIR tools**: Includes all MLIR CLI tools directly in this package, eliminating the dependency on a separate `mlir` package
+
+
 About mlir-python-bindings-feedstock
 ====================================
 

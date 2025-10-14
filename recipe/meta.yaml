@@ -52,6 +52,8 @@ test:
   imports:
     - mlir
     - mlir.ir
+  files: 
+    - test.py
   commands:
     - test -f "$SP_DIR/mlir/ir.py"                               # [unix]
     - test -f "$SP_DIR/mlir/execution_engine.py"                 # [unix]
@@ -59,6 +61,7 @@ test:
     - if not exist "%SP_DIR%"\\mlir\\execution_engine.py exit 1  # [win]
     - python -c "from mlir import ir; ir.Context()"
     - mlir-opt --version
+    - python test.py
 
 about:
   home: https://mlir.llvm.org/docs/Bindings/Python/

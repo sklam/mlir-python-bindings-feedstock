@@ -34,6 +34,12 @@ fi
 mkdir -p build
 cd build
 
+# Build cmake arguments with conditional Intel JIT events support
+CMAKE_INTEL_JITEVENTS_ARG=""
+if [[ "${target_platform}" == "linux-64" ]]; then
+  CMAKE_INTEL_JITEVENTS_ARG="-DLLVM_USE_INTEL_JITEVENTS=ON"
+fi
+
 cmake ${CMAKE_ARGS} \
   -DCMAKE_INSTALL_PREFIX="${PREFIX}" \
   -DCMAKE_BUILD_TYPE=Release \
@@ -42,13 +48,24 @@ cmake ${CMAKE_ARGS} \
   -DLLVM_LINK_LLVM_DYLIB=OFF \
   -DMLIR_ENABLE_BINDINGS_PYTHON=ON \
   -DLLVM_BUILD_TOOLS=ON \
+  ${CMAKE_INTEL_JITEVENTS_ARG} \
   -DPython_EXECUTABLE="$PYTHON" \
   -DPython_INCLUDE_DIR="$PREFIX/include/python$PY_VER" \
   -DPython3_EXECUTABLE="$PYTHON" \
   -GNinja \
   ../mlir
 
-ninja
+
+echo "Building TableGen tools..."
+ninja mlir-tblgen
+
+# FIX: Generate all required headers before main build
+echo "Generating MLIR headers..."
+ninja mlir-headers
+
+# Now do the main build
+echo "Building MLIR..."
+ninja 
 ninja install 
 
 cd $PREFIX
